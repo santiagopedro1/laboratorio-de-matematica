@@ -9,7 +9,7 @@ Cada dataset tem uma coluna de identificação — a amostra, a espécie ou o in
 
 ## Datasets disponíveis
 
-- **[Laranjas](/dados/laranjas/)** — pesos e dimensões de laranjas, em gramas e centímetros.
+- **[Laranjas](/dados/laranjas/)** — pesos e dimensões de laranjas, em gramas e milímetros.
 - **[Oenothera](/dados/oenothera/)** — medidas morfológicas de flores de três espécies do gênero _Oenothera_, em milímetros.
 - **[Ovos](/dados/ovos/)** — massas do ovo inteiro, da clara, da gema e da casca de quatro tipos de ovos, em gramas.
 
