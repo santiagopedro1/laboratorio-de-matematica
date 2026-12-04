@@ -5,6 +5,8 @@ import starlight from '@astrojs/starlight';
 import starlightSidebarSwipe from 'starlight-sidebar-swipe';
 
 import tailwindcss from '@tailwindcss/vite';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 // https://astro.build/config
 export default defineConfig({
@@ -40,6 +42,11 @@ export default defineConfig({
 			customCss: ['./src/styles/global.css']
 		})
 	],
+
+	markdown: {
+		remarkPlugins: [remarkMath],
+		rehypePlugins: [rehypeKatex]
+	},
 
 	vite: {
 		plugins: [tailwindcss()]
