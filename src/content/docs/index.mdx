@@ -45,6 +45,94 @@ Dessa forma, a identificação de uma associação entre duas variáveis *x* e *
 
 ## Método dos mínimos quadrados
 
+Dadas duas variáveis contínuas $x$ e $y$, podemos analisar de que maneira a variável $y$ depende da variável $x$ através de uma função (equação/modelo):
+
+$$
+y = f(x)
+$$
+
+Os valores da variável $y$ indicados por
+
+$$
+y_1, y_2, \dots, y_n
+$$
+
+são chamados de dados observados (empíricos) e os valores
+
+$$
+f(x_1), f(x_2), f(x_3), \dots, f(x_n)
+$$
+
+são chamados de valores estimados pelo modelo $y = f(x)$. A avaliação da capacidade preditiva do modelo baseia-se na comparação entre os dados empíricos e os dados estimados da variável dependente. Considera-se que o modelo apresenta um bom ajuste quando os resíduos (Figura 1), definidos pelas diferenças
+
+$$
+e_i = y_i - f(x_i)
+$$
+
+tendem a zero.
+
+![Representação gráfica dos resíduos entre os dados observados e os valores estimados pelo modelo](../../assets/residuos.png)
+
+*Fonte: Elaborado pelo autor (2026).*
+
+Embora um ajuste perfeito implique resíduos nulos ($e_i = 0$), tal condição é improvável em dados experimentais, já que a execução experimental e a coleta de dados estão intrinsecamente sujeitas a ruídos externos não controláveis. Consequentemente, a replicação de um experimento sob condições idênticas de controle pode produzir discrepâncias nos resultados, evidenciando a presença de erros aleatórios inerentes ao processo de medição.
+
+Os resíduos $e_i$ representam as diferenças entre os valores observados e os valores estimados pelo modelo, podendo assumir valores positivos ou negativos. Para avaliar a magnitude desses erros independentemente de seu sinal, elevamos cada resíduo ao quadrado. Assim, obtemos a expressão:
+
+$$
+e_i^2 = (y_i - f(x_i))^2
+$$
+
+chamada de resíduo quadrático (ou erro quadrático) da $i$-ésima observação.
+
+A regressão, linear ou não linear, é uma técnica matemática que consiste na obtenção de um modelo $y = f(x)$, utilizado para investigar e representar a relação entre uma variável dependente $y$ e uma ou mais variáveis independentes $x$.
+
+Para determinar os parâmetros de um modelo de regressão, um dos procedimentos mais utilizados é o método dos mínimos quadrados. O método consiste em determinar os parâmetros do modelo para os quais a somatória
+
+$$
+S = \sum_{i=1}^{N} e_i^2 = \sum_{i=1}^{N} (f(x_i) - y_i)^2
+$$
+
+é mínima, reduzindo ao menor valor possível a soma dos quadrados dos resíduos a partir dos dados observados e dos valores estimados (CUSTÓDIO *et al.*, 1997).
+
+Dessa forma, ao comparar dois modelos $f(x)$ e $g(x)$ para se verificar o modelo mais ajustado, utilizamos o resíduo $e_i$ e outras estatísticas para a determinação do melhor modelo, incluindo critérios estatísticos complementares (como o erro padrão residual e o critério de informação de Akaike – AIC) para selecionar o ajuste mais adequado (PHAM, 2019). Quando a função $f(x)$ é não linear nos parâmetros, como ocorre nos modelos de crescimento, a minimização é realizada por algoritmos numéricos iterativos (BATES; WATTS, 1988).
+
+Modelos de regressão e equações diferenciais estão relacionados a partir da formulação teórica de um fenômeno e sua validação empírica. Enquanto uma equação diferencial ordinária (EDO) descreve a dinâmica de uma relação $y = f(x)$ por meio de suas taxas de variação instantânea $\frac{dy}{dx}$, a solução analítica dessa equação fornece uma família de funções $y = f(x)$ que pode ser ajustada aos dados observados por meio de técnicas de regressão. Nesse contexto, métodos como o dos mínimos quadrados atuam na estimação dos parâmetros da solução da EDO, conectando as equações diferenciais e o Cálculo Diferencial e Integral à variabilidade inerente às medições experimentais.
+
+O modelo logístico, por exemplo,
+
+$$
+y = \frac{a}{1 + b \cdot e^{-kt}}
+$$
+
+é um dos modelos mais utilizados para a modelagem de crescimento de plantas e animais quando a variável independente representa o tempo $t$. Esse modelo é determinado a partir da equação diferencial
+
+$$
+\frac{dy}{dt} = k \cdot y \left(1 - \frac{y}{a}\right)
+$$
+
+em que $a$ representa a capacidade de suporte (valor assintótico máximo), $k$ é a taxa intrínseca de crescimento e
+
+$$
+b = \frac{a - y_0}{y_0}
+$$
+
+é uma constante determinada pela condição inicial $y(0) = y_0$. Dessa forma, para a análise de dados experimentais, o uso do método dos mínimos quadrados é fundamental para estimativas dos parâmetros $a$, $b$ e $k$ do modelo determinado pela equação diferencial. Outros modelos de crescimento dependem também de estimativas de parâmetros para a obtenção de um modelo ajustado (TSOULARIS; WALLACE, 2002). Estimar um modelo a partir de dados experimentais representa um avanço na modelagem de problemas envolvendo a relação de dependência entre variáveis. Qualquer tipo de experimento tem limitações para ser repetido, de modo que generalizações a partir de equações obtidas por meio de dados experimentais determinam um meio eficiente para simular cenários e antecipar resultados sem a necessidade de realizar novos ensaios em campo ou laboratório. As previsões obtidas pelos modelos são confiáveis principalmente dentro do intervalo experimental observado, mas exigem cautela em projeções muito distantes da faixa coletada, especialmente quando as condições para a realização de um experimento podem mudar.
+
+As características de organismos vivos e fenômenos naturais podem ser representadas por modelos matemáticos, de modo que as análises quantitativas obtidas por equações da forma
+
+$$
+y = f(x)
+$$
+
+ou
+
+$$
+y = f(x_1, x_2, x_3, \dots, x_n)
+$$
+
+tornam-se ferramentas essenciais para transformar dados em conhecimento aplicado para impulsionar o desenvolvimento sustentável. Nessas condições, o método dos mínimos quadrados é fundamental para ajustar essas equações aos dados experimentais e transformar o mundo.
+
 ## Responsavéis
 
 Cristhian Augusto Bugs
@@ -59,11 +147,15 @@ Pedro da Silva Santiago
 
 BASSANEZI, Rodney Carlos. **Ensino-aprendizagem com modelagem matemática: uma nova estratégia**. São Paulo: Contexto, 2002.
 
+BATES, D. M.; WATTS, D. G. **Nonlinear regression analysis and its applications**. New York: John Wiley & Sons, 1988.
+
 D'AMBROSIO, Ubiratan. *"Sociedade, cultura, matemática e seu ensino"*. **Educação e Pesquisa** (FEUSP / SciELO Brasil), São Paulo, v. 31, n. 1, p. 99–120, jan./abr. 2005.
 
 BAUR, J. **The Ishango Bone: Evidence for Intentional Arithmetic Design in the Upper Palaeolithic?**. *arXiv*, 2025. Preprint (arXiv:2504.06412).
 
 BOYER, Carl Benjamin. História da Matemática. Tradução Elza F. Gomide. 2. ed. São Paulo: Edgard Blücher, 1996.
+
+CUSTODIO, R. *et al.* O ajuste de funções matemáticas a dados experimentais. **Química Nova**, 20(2), 1997.
 
 D'ERRICO, Francesco *et al.* From number sense to number symbols: an archaeological perspective. **Philosophical Transactions of the Royal Society B: Biological Sciences**, London, v. 373, n. 1740, 20160518, fev. 2018.
 
@@ -75,6 +167,8 @@ MADADIZADEH, F.; GHAVAMI, V.; ZAMANI Z. A Comprehensive Guide to Selecting, Calc
 
 PEARSON, Karl. Note on regression and inheritance in the case of two parents. **Proceedings of the Royal Society of London**, Londres, v. 58, n. 347-352, p. 240-242, 1895.
 
+PHAM, H. A New Criterion for Model Selection. **Mathematics**, 7, 1215, 2019.
+
 PINTO, Fabiana. *"Trilha histórica sobre prática da publicação de dados de pesquisa"*. **Perspectivas em Ciência da Informação** (UFMG / SciELO Brasil), Belo Horizonte, v. 28, Fluxo Contínuo, 2023.
 
 PLETSER, Vladimir; HUYLEBROUCK, Dirk. The Ishango artefact: the missing base 12 link. **Forma**, Tokyo, v. 14, n. 4, p. 339–346, 1999.
@@ -82,3 +176,5 @@ PLETSER, Vladimir; HUYLEBROUCK, Dirk. The Ishango artefact: the missing base 12 
 SCHOBER, P.; BOER, C.; SCHWARTE, L. A. **Anesthesia & Analgesia**, v. 126, n. 5, p. 1763-1768, maio 2018.
 
 SILVA, C. M. S. Infância e maturidade do conceito de função. Revista Brasileira de História da Matemática - Vol. 24, no 49 - pp. 1–18, 2023.
+
+TSOULARIS, A.; WALLACE, J. Analysis of logistic growth models. **Mathematical Biosciences**, 179, 21–55, 2002.

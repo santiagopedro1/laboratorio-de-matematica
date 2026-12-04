@@ -6,6 +6,14 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @import '@fontsource-variable/inter';
+@import 'katex/dist/katex.min.css';
+
+@layer base {
+	.katex,
+	.katex * {
+		box-sizing: content-box;
+	}
+}
 
 @theme inline {
 	--font-sans: 'Inter Variable', sans-serif;
