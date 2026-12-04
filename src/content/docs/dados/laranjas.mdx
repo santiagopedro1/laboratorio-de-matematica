@@ -1,33 +1,22 @@
 ---
 title: Laranjas
-description: Excepteur ipsum et commodo aliquip occaecat fugiat. Id culpa occaecat ullamco irure anim esse mollit ea. Elit labore fugiat ut ut amet do sit sint esse ea. Qui exercitation eiusmod laborum mollit officia id incididunt. Ea duis nisi et aliqua ut est officia consequat duis.
+description: Medidas de peso (em gramas) e dimensões (em milímetros) de 20 laranjas — peso total, suco, casca úmida, casca seca, sementes, diâmetros e altura.
 ---
 
-import BarChart from '$lib/components/BarChart.astro';
 import ScatterPlot from '$lib/components/ScatterPlot.astro';
 
-## Teste 1
+O dataset abaixo reúne medidas físicas de 20 laranjas. Para cada fruto amostrado foram registrados o peso total, o peso do suco, os pesos da casca úmida e da casca seca, o peso das sementes (em gramas), além do diâmetro horizontal, do diâmetro vertical e da altura (em milímetros).
 
-Excepteur ipsum et commodo aliquip occaecat fugiat. Id culpa occaecat ullamco irure anim esse mollit ea. Elit labore fugiat ut ut amet do sit sint esse ea. Qui exercitation eiusmod laborum mollit officia id incididunt. Ea duis nisi et aliqua ut est officia consequat duis.
+No gráfico de dispersão abaixo, use os seletores **Eixo X** e **Eixo Y** para comparar quaisquer duas medidas entre si.
+
+## Medidas das laranjas
+
+Medidas coletadas das 20 amostras de laranjas, com peso total variando de 42&nbsp;g a 290&nbsp;g e diâmetro horizontal entre 44&nbsp;mm e 80&nbsp;mm.
 
 <ScatterPlot
   csvPath="/dados/laranjas.csv"
-  title="Dispersão das Laranjas"
-  subtitle="Peso total vs peso do suco"
+  title="Dispersão das laranjas"
+  subtitle="Comparação entre pesos e dimensões"
 />
 
-### Teste 2
-
-Sunt labore ut consectetur labore nisi ex consectetur. Excepteur irure velit cupidatat et Lorem dolore exercitation commodo sunt anim culpa et consectetur ex. Ad excepteur consectetur duis aliqua sint qui.
-
-{/* link to download /dados/laranjas.csv */}
-[laranjas download teste](/dados/laranjas.csv)
-
-<BarChart
-	csvPath="/dados/laranjas.csv"
-	xColumn="Laranjas"
-	yColumns={['Peso total (g)', 'Peso suco (g)', 'Sementes (g)']}
-	title="Laranjas"
-/>
-
-Ex elit exercitation ipsum amet occaecat deserunt ad deserunt. Ex adipisicing ad dolore ad irure id Lorem consectetur dolore incididunt ullamco sunt. Sunt sunt ea adipisicing nostrud incididunt sint dolore. Non cillum quis voluptate qui sit ex esse sunt do aliqua aliquip exercitation cillum consectetur.
+[Download: laranjas.csv](/dados/laranjas.csv)
